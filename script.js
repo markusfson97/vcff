@@ -8,10 +8,14 @@ const CONFIG = {
   epost: "info@vcff.se",
   webb: "www.vcff.se",
 
-  // Adressen till Google Apps Script-webbappen (se INSTRUKTIONER.md).
-  // Ser ut ungefär så här: "https://script.google.com/macros/s/AKfy.../exec"
-  // Lämnas den tom öppnas istället ett färdigskrivet mejl till föreningen.
-  formEndpoint: "",
+  // EmailJS – skickar bekräftelsemejl (se INSTRUKTIONER.md).
+  // Lämnas publicKey/serviceId tomma öppnas istället ett färdigskrivet mejl till föreningen.
+  emailjs: {
+    publicKey: "",                    // Account → General → Public Key
+    serviceId: "",                    // Email Services → Service ID
+    mallMedlem: "vcff_medlem",        // Mejl till den som ansöker
+    mallForening: "vcff_forening",    // Mejl till föreningen
+  },
 };
 /* ========================================================== */
 
@@ -202,20 +206,48 @@ $("#newBtn").addEventListener("click", () => { resetForm(); show(1); });
 
 async function send(d) {
   if (d.webbplats) return; // spam-robot – låtsas att det gick bra
-  if (CONFIG.formEndpoint) {
-    // text/plain undviker CORS-förfrågan som Google Apps Script inte hanterar
-    const res = await fetch(CONFIG.formEndpoint, {
-      method: "POST",
-      headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify(d),
-    });
-    const json = await res.json().catch(() => ({}));
-    if (!res.ok || json.ok === false) throw new Error(json.error || "send failed");
+  const ejs = CONFIG.emailjs;
+  if (ejs.publicKey && ejs.serviceId && window.emailjs) {
+    const params = mejlParametrar(d);
+    const opts = { publicKey: ejs.publicKey };
+    // Föreningens mejl är viktigast – misslyckas det får medlemmen försöka igen
+    await emailjs.send(ejs.serviceId, ejs.mallForening, params, opts);
+    // Bekräftelsen till medlemmen: ansökan är redan inne även om just detta mejl skulle fastna
+    try { await emailjs.send(ejs.serviceId, ejs.mallMedlem, params, opts); } catch (e) { console.warn(e); }
     return;
   }
   // Reserv utan backend: färdigskrivet mejl som medlemmen själv skickar
   const body = Object.entries(d).filter(([k, v]) => v !== "" && k !== "webbplats").map(([k, v]) => `${k}: ${v}`).join("\n");
   location.href = `mailto:${CONFIG.epost}?subject=${encodeURIComponent("Medlemsansökan " + d.namn)}&body=${encodeURIComponent(body)}`;
+}
+
+// Variabler som mejlmallarna använder, t.ex. {{namn}} och {{swish_meddelande}}
+function mejlParametrar(d) {
+  const v = (x) => String(x ?? "").trim() || "–";
+  const datum = (x) => (x ? new Date(x + "T12:00").toLocaleDateString("sv-SE") : "–");
+  return {
+    fornamn: v(d.namn.trim().split(/\s+/)[0]),
+    namn: v(d.namn),
+    personnummer: v(d.fodd),
+    kon: v(d.kon),
+    adress: v(d.adress),
+    postnummer: v(d.postnummer),
+    ort: v(d.ort),
+    mobil: v(d.mobil),
+    epost: v(d.epost),
+    anhorig: v(d.anhorig_namn),
+    anhorig_mobil: v(d.anhorig_mobil),
+    underskrift: v(d.underskrift),
+    datum: datum(d.datum),
+    malsman: v(d.malsman_underskrift),
+    malsman_datum: d.malsman_underskrift ? datum(d.malsman_datum) : "–",
+    belopp: `${d.belopp} kr`,
+    swish_meddelande: v(d.referens),
+    swish_nummer: CONFIG.swishNummer,
+    ar: String(new Date().getFullYear()),
+    inkommen: new Date().toLocaleString("sv-SE", { dateStyle: "short", timeStyle: "short" }),
+    forening_epost: CONFIG.epost,
+  };
 }
 
 /* ---------- Återställ läge (t.ex. när man kommer tillbaka från Swish-appen) ---------- */

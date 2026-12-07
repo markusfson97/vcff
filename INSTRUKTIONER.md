@@ -1,80 +1,73 @@
-# Medlemssystem – så sätter du upp det (ca 10 min)
+# Bekräftelsemejl med EmailJS – så sätter du upp det (ca 5 min)
 
-Gratis system med Google-kalkylark + automatiska mejl.
+Gratis (200 mejl/månad ≈ 100 ansökningar, eftersom varje ansökan skickar två mejl).
 
 ## Så fungerar det
 
-1. Personen fyller i ansökan på hemsidan → **Gå vidare till betalning**.
+1. Personen fyller i ansökan → **Gå vidare till betalning**.
 2. Personen swishar 250 kr. Meddelandet fylls i automatiskt med **namn + personnummer**.
 3. Personen kryssar i "Jag har betalat" → **Skicka ansökan**. Först nu skickas ansökan in.
-4. Automatiskt:
-   - Ansökan hamnar som en ny rad i kalkylarket med status **Under granskning**.
-   - **Medlemmen** får mejl: "Ansökan inskickad, betald och under granskning".
-   - **Föreningen** får mejl med alla uppgifter och vilket Swish-meddelande man ska leta efter.
-5. Kassören tittar i Swish/banken, hittar betalningen med samma namn + personnummer,
-   och kryssar i **Betalning OK** i kalkylarket.
-6. Automatiskt: status blir **Medlem** och medlemmen får ett **välkomstmejl**.
+4. Automatiskt skickas två mejl:
+   - **Medlemmen**: "Ansökan mottagen, betald och under granskning".
+   - **Föreningen**: alla uppgifter + vilket Swish-meddelande du ska leta efter.
+5. Du hittar betalningen i Swish/banken (samma namn + personnummer) och **svarar på mejlet**
+   med ett välkomnande. Svara-knappen går direkt till medlemmen.
 
-> Varför måste kassören kryssa i manuellt? En vanlig Swish (förening/företag) kan inte
-> berätta för hemsidan att någon har betalat. Det kräver **Swish Handel** via banken
-> (avtal, certifikat, en server och avgifter). Med namn + personnummer i meddelandet
-> tar avstämningen bara några sekunder per person.
+> Tips: skapa en mapp/etikett "Medlemmar" i mejlen och flytta dit varje godkänd ansökan –
+> då har du medlemsregistret samlat.
 
 ---
 
-## Steg 1 – Skapa kalkylarket
+## Steg 1 – Konto och mejltjänst
 
-1. Logga in på Google med det konto som föreningens mejl ska skickas från.
-2. Gå till <https://sheets.new> och döp arket till t.ex. **VCFF Medlemmar**.
-3. Meny: **Tillägg → Apps Script**.
+1. Skapa ett gratiskonto på <https://www.emailjs.com>.
+2. **Email Services → Add New Service → Gmail** (eller Outlook) → logga in med kontot
+   som mejlen ska skickas från, helst föreningens → **Create Service**.
+3. Notera **Service ID** (t.ex. `service_abc123`).
 
-## Steg 2 – Klistra in koden
+## Steg 2 – Mejlmall till medlemmen
 
-1. Ta bort allt som står i `Kod.gs`.
-2. Klistra in hela innehållet från [`backend/apps-script.gs`](backend/apps-script.gs).
-3. Ändra `FORENING_EPOST` högst upp till föreningens riktiga e-post.
-4. Spara (💾).
+1. **Email Templates → Create New Template**.
+2. Under **Settings** på mallen: ändra **Template ID** till `vcff_medlem`.
+3. Fyll i:
+   - **Subject:** `Din medlemsansökan till VCFF är mottagen`
+   - **To Email:** `{{epost}}`
+   - **From Name:** `VCFF`
+   - **Reply To:** föreningens e-post
+4. I innehållet: klicka på **<> (Code)**, ta bort allt och klistra in hela
+   [`mejlmallar/medlem.html`](mejlmallar/medlem.html). **Save**.
 
-## Steg 3 – Kör installationen en gång
+## Steg 3 – Mejlmall till föreningen
 
-1. Välj funktionen **installera** i listan bredvid ▶ Kör, och tryck **Kör**.
-2. Google frågar om behörighet → välj kontot → **Avancerat → Gå till projektet (osäkert)** → **Tillåt**.
-   (Det står "osäkert" bara för att du själv skrivit skriptet.)
-3. Nu finns ett blad som heter **Ansökningar** i kalkylarket.
+1. **Create New Template** igen, **Template ID** `vcff_forening`.
+2. Fyll i:
+   - **Subject:** `Ny medlemsansökan: {{namn}} – kolla Swish "{{swish_meddelande}}"`
+   - **To Email:** föreningens e-post (skriv adressen)
+   - **From Name:** `VCFF hemsida`
+   - **Reply To:** `{{epost}}`
+3. Klistra in [`mejlmallar/forening.html`](mejlmallar/forening.html) i kodvyn. **Save**.
 
-## Steg 4 – Publicera som webbapp
+## Steg 4 – Säkerhet (rekommenderas)
 
-1. **Implementera → Ny implementering**.
-2. Kugghjulet → **Webbapp**.
-3. *Kör som:* **Jag**. *Vem har åtkomst:* **Alla**.
-4. **Implementera** → kopiera **webbappens URL** (slutar på `/exec`).
+**Account → Security**: lägg till `markusfson97.github.io` (och er riktiga domän senare)
+under tillåtna domäner, så kan ingen annan sida använda ert konto.
 
 ## Steg 5 – Koppla hemsidan
 
-Öppna `script.js` och fyll i högst upp:
+Hämta **Public Key** under **Account → General** och fyll i högst upp i `script.js`:
 
 ```js
-swishNummer: "123 456 78 90",   // föreningens riktiga Swish-nummer
-bankgiro: "123-4567",
-epost: "info@vcff.se",
-formEndpoint: "https://script.google.com/macros/s/....../exec",
+emailjs: {
+  publicKey: "din-public-key",
+  serviceId: "service_abc123",
+  ...
+},
 ```
 
-Spara och ladda upp till GitHub (eller be Claude göra det).
+Fyll även i riktigt Swish-nummer, bankgiro och e-post när ni har dem. Spara och ladda upp
+till GitHub (eller be Claude göra det).
 
 ## Steg 6 – Testa
 
-Gör en testansökan med din egen e-post. Kolla att:
-- en rad dyker upp i kalkylarket,
-- du får bekräftelsemejlet och föreningen får sitt mejl,
-- när du kryssar i **Betalning OK** byter status till **Medlem** och välkomstmejlet kommer.
-
-Radera testraden efteråt.
-
----
-
-### Bra att veta
-- Gmail-konton kan skicka ca **100 mejl/dag** via skriptet, vilket räcker gott.
-- Ändrar du i skriptet senare: **Implementera → Hantera implementeringar → Redigera → Ny version**,
-  annars används den gamla koden.
-- Kalkylarket innehåller personuppgifter – dela det bara med styrelsen.
+Gör en testansökan med din egen e-post och kontrollera att båda mejlen kommer fram
+(titta även i skräpposten första gången).

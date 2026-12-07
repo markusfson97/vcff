@@ -1,0 +1,58 @@
+<!-- EmailJS-mall: vcff_medlem
+     Subject:    Din medlemsansökan till VCFF är mottagen
+     To Email:   {{epost}}
+     From Name:  VCFF
+     Reply To:   din egen/föreningens e-post
+     Klistra in allt nedanför denna kommentar i mallens kodvy (<> Code). -->
+<div style="margin:0;padding:24px 12px;background:#f7f7f6;font-family:Arial,Helvetica,sans-serif;color:#0b0b0b">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;margin:0 auto;background:#ffffff;border:1px solid #e4e4e2;border-radius:14px;overflow:hidden">
+    <tr>
+      <td style="background:#0b0b0b;padding:22px 28px">
+        <span style="font-size:28px;font-weight:900;font-style:italic;letter-spacing:-1px;color:#ffffff">VCFF</span>
+        <span style="display:block;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#bdbdbd;margin-top:4px">Stavsnäs Bikepark</span>
+      </td>
+    </tr>
+    <tr>
+      <td style="padding:28px">
+        <p style="margin:0 0 6px;font-size:13px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;color:#d92d20">Ansökan mottagen</p>
+        <h1 style="margin:0 0 16px;font-size:26px;line-height:1.2">Tack {{fornamn}}!</h1>
+        <p style="margin:0 0 14px;font-size:15px;line-height:1.6">
+          Vi har tagit emot din medlemsansökan och din Swish-betalning. Ansökan är nu
+          <b>under granskning</b>.
+        </p>
+        <p style="margin:0 0 22px;font-size:15px;line-height:1.6">
+          När vi har stämt av betalningen får du ett mejl om att du är medlem och har tillgång till Stavsnäs Bikepark.
+        </p>
+
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f3f3f2;border-radius:10px;margin:0 0 22px">
+          <tr><td style="padding:16px 18px;font-size:14px;line-height:1.5">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:14px">
+              <tr><td style="padding:4px 0;color:#666;width:42%">Namn</td><td style="padding:4px 0"><b>{{namn}}</b></td></tr>
+              <tr><td style="padding:4px 0;color:#666">Personnummer</td><td style="padding:4px 0"><b>{{personnummer}}</b></td></tr>
+              <tr><td style="padding:4px 0;color:#666">Medlemsavgift</td><td style="padding:4px 0"><b>{{belopp}} / kalenderår {{ar}}</b></td></tr>
+              <tr><td style="padding:4px 0;color:#666">Swish-meddelande</td><td style="padding:4px 0"><b>{{swish_meddelande}}</b></td></tr>
+              <tr><td style="padding:4px 0;color:#666">Status</td><td style="padding:4px 0"><b style="color:#d92d20">Under granskning</b></td></tr>
+            </table>
+          </td></tr>
+        </table>
+
+        <p style="margin:0 0 6px;font-size:15px;font-weight:bold">Kom ihåg i parken</p>
+        <ul style="margin:0 0 22px;padding-left:18px;font-size:14px;line-height:1.7">
+          <li>Hjälmtvång gäller alltid.</li>
+          <li>Du åker på egen risk – kör efter din förmåga.</li>
+          <li>Hjälp till att ta hand om hoppen och parken.</li>
+        </ul>
+
+        <p style="margin:0;font-size:14px;line-height:1.6;color:#444">
+          Har du frågor? Svara bara på det här mejlet.<br>
+          Vi ses i parken!<br><b>VCFF</b>
+        </p>
+      </td>
+    </tr>
+    <tr>
+      <td style="padding:16px 28px;border-top:1px solid #e4e4e2;font-size:12px;color:#888">
+        Värmdö Cykel och Freestyle Förening · Stavsnäs Bikepark
+      </td>
+    </tr>
+  </table>
+</div>

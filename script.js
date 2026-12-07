@@ -11,8 +11,8 @@ const CONFIG = {
   // EmailJS – skickar bekräftelsemejl (se INSTRUKTIONER.md).
   // Lämnas publicKey/serviceId tomma öppnas istället ett färdigskrivet mejl till föreningen.
   emailjs: {
-    publicKey: "",                    // Account → General → Public Key
-    serviceId: "",                    // Email Services → Service ID
+    publicKey: "QpUlum9b4fDq60g7N",   // Account → General → Public Key
+    serviceId: "service_vcff",        // Email Services → Service ID
     mallMedlem: "vcff_medlem",        // Mejl till den som ansöker
     mallForening: "vcff_forening",    // Mejl till föreningen
   },

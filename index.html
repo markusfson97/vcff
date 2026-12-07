@@ -102,13 +102,13 @@
         </label>
 
         <label class="field">
-          <span>Anhörig att kontakta vid ev. tillbud</span>
-          <input name="anhorig_namn" placeholder="Namn">
+          <span>Anhörig att kontakta vid ev. tillbud <i>*</i></span>
+          <input name="anhorig_namn" placeholder="Namn" required>
         </label>
 
         <label class="field">
-          <span>Mobil anhörig</span>
-          <input name="anhorig_mobil" type="tel" placeholder="070-123 45 67">
+          <span>Mobil anhörig <i>*</i></span>
+          <input name="anhorig_mobil" type="tel" placeholder="070-123 45 67" required pattern="^[\d\s+\-]{7,15}$">
         </label>
 
         <hr>

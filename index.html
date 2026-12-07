@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VCFF – Stavsnäs Bikepark</title>
+  <meta name="description" content="Bli medlem i Värmdö Cykel och Freestyle Förening (VCFF) och få tillgång till Stavsnäs Bikepark.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ===== Navigering ===== -->
+  <header class="nav" id="top">
+    <div class="container nav__inner">
+      <a href="#top" class="logo" aria-label="VCFF startsida">
+        <svg class="logo__icon" viewBox="0 0 96 30" aria-hidden="true">
+          <path d="M2 28 L20 8 L28 17 L36 6 L50 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
+          <circle cx="62" cy="21" r="6.5" fill="none" stroke="currentColor" stroke-width="2.6"/>
+          <circle cx="86" cy="21" r="6.5" fill="none" stroke="currentColor" stroke-width="2.6"/>
+          <path d="M62 21 L69 10 L81 10 L86 21 M69 10 L74 21 L81 10 M66 6 h6 M79 6 l2 4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+        </svg>
+        <span class="logo__text">VCFF</span>
+      </a>
+      <nav class="nav__links" aria-label="Huvudmeny">
+        <a href="#parken">Stavsnäs Bikepark</a>
+        <a href="#foreningen">Föreningen</a>
+        <a href="#verksamhet">Verksamhet</a>
+        <a href="#kontakt">Kontakt</a>
+      </nav>
+      <a href="#ansokan" class="btn nav__cta">Bli medlem</a>
+      <button class="nav__toggle" aria-label="Öppna meny" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <!-- ===== Hero ===== -->
+  <section class="hero" id="parken">
+    <div class="container hero__content">
+      <h1>Stavsnäs<br>Bikepark</h1>
+      <p class="hero__lead">Bli medlem i VCFF och få tillgång<br>till Stavsnäs Bikepark.</p>
+      <div class="hero__cta">
+        <a href="#ansokan" class="btn btn--lg">Bli medlem</a>
+        <a href="#regler" class="link-arrow">Läs mer om parken <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Huvudinnehåll ===== -->
+  <main class="container main" id="foreningen">
+
+    <!-- Vänster: ansökan -->
+    <section class="apply" id="ansokan">
+
+      <form id="memberForm" novalidate>
+        <h2>Medlemsansökan</h2>
+        <p class="intro">Fyll i formuläret nedan för att bli medlem i Värmdö Cykel och Freestyle Föreningen (VCFF).</p>
+
+        <h3>Om dig</h3>
+        <div class="gender">
+          <span class="label-inline">Jag är:</span>
+          <label class="pill"><input type="radio" name="kon" value="Tjej" required><span>Tjej</span></label>
+          <label class="pill"><input type="radio" name="kon" value="Kille"><span>Kille</span></label>
+          <label class="pill"><input type="radio" name="kon" value="Annat"><span>Annat</span></label>
+        </div>
+
+        <label class="field">
+          <span>Namn <i>*</i></span>
+          <input name="namn" placeholder="För- och efternamn" autocomplete="name" required>
+        </label>
+
+        <label class="field">
+          <span>Personnummer (utan sista fyra) <i>*</i></span>
+          <input name="fodd" placeholder="ÅÅÅÅMMDD" inputmode="numeric" maxlength="8" required pattern="^(19|20)\d{2}(0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])$">
+        </label>
+
+        <label class="field">
+          <span>Adress <i>*</i></span>
+          <input name="adress" placeholder="Gatuadress" autocomplete="street-address" required>
+        </label>
+
+        <div class="row">
+          <label class="field">
+            <span>Postnummer <i>*</i></span>
+            <input name="postnummer" placeholder="123 45" inputmode="numeric" autocomplete="postal-code" required pattern="^\d{3}\s?\d{2}$">
+          </label>
+          <label class="field">
+            <span>Ort <i>*</i></span>
+            <input name="ort" placeholder="Ort" autocomplete="address-level2" required>
+          </label>
+        </div>
+
+        <div class="row">
+          <label class="field">
+            <span>Telefon hem</span>
+            <input name="telefon_hem" type="tel" placeholder="070-123 45 67">
+          </label>
+          <label class="field">
+            <span>Mobil <i>*</i></span>
+            <input name="mobil" type="tel" placeholder="070-123 45 67" autocomplete="tel" required pattern="^[\d\s+\-]{7,15}$">
+          </label>
+        </div>
+
+        <label class="field">
+          <span>E-post <i>*</i></span>
+          <input name="epost" type="email" placeholder="namn@exempel.se" autocomplete="email" required>
+        </label>
+
+        <label class="field">
+          <span>Anhörig att kontakta vid ev. tillbud</span>
+          <input name="anhorig_namn" placeholder="Namn">
+        </label>
+
+        <label class="field">
+          <span>Telefon</span>
+          <input name="anhorig_telefon" type="tel" placeholder="070-123 45 67">
+        </label>
+
+        <hr>
+
+        <h3 class="h3--tight">Underskrift</h3>
+        <p class="sub">Genom att skicka in denna ansökan godkänner du villkoren.</p>
+        <div class="row row--sign">
+          <label class="field">
+            <span>Datum <i>*</i></span>
+            <span class="input-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+              <input name="datum" type="date" required>
+            </span>
+          </label>
+          <label class="field">
+            <span>Underskrift <i>*</i></span>
+            <input name="underskrift" placeholder="Ditt namn" required>
+          </label>
+        </div>
+
+        <p class="label-block" id="guardianLabel">Målsmans underskrift (om medlem är under 18år)</p>
+        <div class="row row--sign">
+          <label class="field">
+            <span>Datum</span>
+            <span class="input-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+              <input name="malsman_datum" type="date" data-guardian>
+            </span>
+          </label>
+          <label class="field">
+            <span>Underskrift</span>
+            <input name="malsman_underskrift" placeholder="Målsmans namn" data-guardian>
+          </label>
+        </div>
+
+        <label class="check">
+          <input type="checkbox" name="godkand" required>
+          <span>Jag har läst och förstått information, regler, försäkring och ansvar gällande Stavsnäs Bikepark. <i>*</i></span>
+        </label>
+
+        <p class="form__error" id="formError" role="alert" hidden></p>
+
+        <button type="submit" class="btn btn--submit">Skicka in ansökan</button>
+        <p class="price-note">Medlemskapet kostar <span class="js-price">250</span> kr/<b>kalender</b>år.</p>
+      </form>
+
+      <!-- Betalning -->
+      <div id="paymentStep" hidden>
+        <h2>Betala med Swish</h2>
+        <p class="intro">Tack! Din ansökan är mottagen. Betala medlemsavgiften för att bli medlem.</p>
+
+        <div class="pay">
+          <div class="pay__qr">
+            <div id="qrcode" aria-label="Swish QR-kod"></div>
+            <p class="sub">Skanna med Swish-appen</p>
+          </div>
+          <dl class="pay__details">
+            <div><dt>Swish-nummer</dt><dd id="paySwish">–</dd></div>
+            <div><dt>Belopp</dt><dd id="payAmount">–</dd></div>
+            <div><dt>Meddelande</dt><dd id="payRef">–</dd></div>
+          </dl>
+        </div>
+
+        <a id="swishLink" class="btn btn--submit" href="#">Öppna Swish</a>
+        <p class="sub">Skriv exakt meddelandet ovan så att vi kan koppla betalningen till dig.</p>
+
+        <details class="bank">
+          <summary>Har du inte Swish? Betala via bankgiro</summary>
+          <p>Bankgiro <b id="payBankgiro">–</b>, belopp <b id="payAmount2">–</b>, meddelande <b id="payRef2">–</b>.</p>
+        </details>
+
+        <div class="pay__actions">
+          <button type="button" class="btn btn--outline" id="backBtn">Ändra uppgifter</button>
+          <button type="button" class="btn" id="paidBtn">Jag har betalat</button>
+        </div>
+      </div>
+
+      <!-- Klart -->
+      <div id="doneStep" hidden>
+        <div class="done__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+        </div>
+        <h2>Välkommen till VCFF!</h2>
+        <p class="intro">Tack <span id="doneName"></span>! När vi har sett din betalning är du medlem och har tillgång till Stavsnäs Bikepark.</p>
+        <p class="sub">Din referens: <b id="doneRef"></b></p>
+      </div>
+    </section>
+
+    <!-- Höger: infokort -->
+    <aside class="side">
+      <div class="info-card" id="regler">
+        <div class="info-card__head">
+          <svg class="icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3l11 4v8c0 7-4.7 12-11 14C9.7 27 5 22 5 15V7z"/><path d="M11 16l3.5 3.5L21.5 12"/></svg>
+          <div>
+            <h4>Viktigt att veta</h4>
+            <p>Sammanfattning av regler i parken.</p>
+          </div>
+        </div>
+        <ul class="ticks">
+          <li>All vistelse, hoppning och åkning sker på egen risk.</li>
+          <li>Är du under 10 år krävs det att du har en vuxen med dig.</li>
+          <li>Gå eller spring ej på hoppen, det förstör.</li>
+          <li>Kör ej i hoppen om de inte är i körbart skick.</li>
+          <li>Håll rent och snyggt efter er och släng ert skräp.</li>
+          <li>Respektera varandras åkkunskaper.</li>
+          <li><b>HJÄLMTVÅNG!</b> Andra skydd rekommenderas.</li>
+          <li>Motorfordon är förbjudna.</li>
+          <li>Bygg inte om eller flytta hoppen utan medgivande.</li>
+          <li>All skadegörelse polisanmäls.</li>
+        </ul>
+        <a href="#" class="link-arrow link-arrow--u">Läs hela regelverket <span aria-hidden="true">→</span></a>
+      </div>
+
+      <div class="info-card">
+        <div class="info-card__head">
+          <svg class="icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3l11 4v8c0 7-4.7 12-11 14C9.7 27 5 22 5 15V7z"/><path d="M19.5 11.5c-.8-1-2-1.5-3.5-1.5-2 0-3.5 1-3.5 2.6 0 3.6 7.2 1.8 7.2 5.6 0 1.7-1.6 2.8-3.7 2.8-1.6 0-3-.6-3.8-1.7"/></svg>
+          <div>
+            <h4>Försäkring &amp; ansvar</h4>
+            <p>Olycksfallsförsäkringen gäller för barn och ungdomar folkbokförda i Värmdö kommun (1–18 år) samt gymnasieelever och särskoleelever äldre än 18 år.</p>
+          </div>
+        </div>
+        <p class="body">Deltagande i <b>verksamhet och vistelse i Stavsnäs Bikepark</b> sker i övrigt <b>på egen risk. Genom din ansökan friskrivs</b> VCFF från allt ansvar vid olycka och skada.</p>
+        <a href="#" class="link-arrow link-arrow--u">Läs mer om försäkring och ansvar <span aria-hidden="true">→</span></a>
+      </div>
+
+      <div class="info-card">
+        <div class="info-card__head">
+          <svg class="icon" viewBox="0 0 32 32" aria-hidden="true"><circle cx="7.5" cy="21" r="5"/><circle cx="24.5" cy="21" r="5"/><path d="M7.5 21L12 12h9l3.5 9M12 12l4.5 9L21 12M11 8h4M19 8l2 4"/></svg>
+          <div>
+            <h4>Medlemsinformation</h4>
+            <ul class="ticks ticks--tight">
+              <li>Medlemskapet kostar <span class="js-price">250</span> kr/kalenderår.</li>
+              <li>Gäller hela kalenderåret.</li>
+              <li>Förnyas genom nytt formulär och betalning.</li>
+              <li>Bryter du mot stadgarna kan du uteslutas.</li>
+            </ul>
+            <a href="#" class="link-arrow link-arrow--u">Se stadgarna här <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-card" id="kontakt">
+        <div class="info-card__head">
+          <svg class="icon" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13"/><circle cx="16" cy="13" r="4.5"/><path d="M7.5 25.5c1.8-3.4 4.8-5 8.5-5s6.7 1.6 8.5 5"/></svg>
+          <div>
+            <h4>Kontakt</h4>
+            <p>Har du frågor? Kontakta oss gärna.</p>
+            <p class="contact"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6l8.5 7 8.5-7"/></svg><a id="contactEmail" href="#">info@vcff.se</a></p>
+            <p class="contact"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3z"/></svg><a id="contactWeb" href="#">www.vcff.se</a></p>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- ===== Nedre band ===== -->
+  <section class="features" id="verksamhet">
+    <div class="container features__inner">
+      <div class="feature">
+        <svg viewBox="0 0 40 28" aria-hidden="true"><circle cx="8" cy="19" r="6.5"/><circle cx="32" cy="19" r="6.5"/><path d="M8 19l6-11h12l6 11M14 8l6 11 6-11M12 4h5M24 4l2 4"/></svg>
+        <div><b>För alla cyklister</b><span>Från nybörjare till avancerad.</span></div>
+      </div>
+      <div class="feature">
+        <svg viewBox="0 0 40 28" aria-hidden="true"><circle cx="15" cy="9" r="5"/><path d="M5 25c0-5 4.5-8 10-8s10 3 10 8"/><path d="M24 4.5a5 5 0 010 9M28 17.5c4 .8 7 3.5 7 7.5"/></svg>
+        <div><b>Gemenskap</b><span>Vi bygger en stark cykelkultur.</span></div>
+      </div>
+      <div class="feature">
+        <svg viewBox="0 0 40 28" aria-hidden="true"><path d="M3 22l10-10 7 6 13-12M25 6h8v8"/></svg>
+        <div><b>Utveckling</b><span>Projekt, evenemang &amp; aktiviteter.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

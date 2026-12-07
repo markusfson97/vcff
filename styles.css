@@ -154,6 +154,23 @@ input[type="date"]::-webkit-calendar-picker-indicator { opacity: .4; }
 .info-card.is-highlight { animation: flash 2.2s ease; }
 @keyframes flash { 0%, 60% { border-color: var(--ink); box-shadow: 0 0 0 3px rgba(0,0,0,.12); } 100% { border-color: var(--line); box-shadow: none; } }
 
+.hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.step-hint { margin: .7rem 0 0; }
+.back-link { background: none; border: 0; padding: 0; margin: 0 0 1.2rem; font: 600 .85rem var(--font-body); color: var(--ink); cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
+.btn--swish { width: 100%; margin: 1rem 0 .6rem; padding: 1rem; background: #1a1a1a; }
+.btn--wide { width: 100%; }
+.btn:disabled { opacity: .35; cursor: not-allowed; }
+.check--paid { margin-top: 1.6rem; padding: .9rem 1rem; background: var(--white); border: 1px solid var(--line); border-radius: 8px; font-size: .85rem; }
+[hidden] { display: none !important; }
+
+/* Swish: QR på dator, knapp på mobil */
+.only-mobile { display: none; }
+@media (pointer: coarse) {
+  .only-mobile { display: inline-flex; }
+  .only-desktop { display: none; }
+  .pay { grid-template-columns: 1fr; }
+}
+
 .swish-note { margin: 1.2rem 0 0; padding: .9rem 1rem; background: #fff8e6; border: 1px solid #f0d58a; border-left: 4px solid #e0a800; border-radius: 6px; font-size: .85rem; }
 
 /* ============ Betalning ============ */

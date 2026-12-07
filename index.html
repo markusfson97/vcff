@@ -160,21 +160,26 @@
 
         <p class="form__error" id="formError" role="alert" hidden></p>
 
-        <button type="submit" class="btn btn--submit">Skicka in ansökan</button>
+        <!-- skydd mot spam-robotar, ska vara tomt -->
+        <input type="text" name="webbplats" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+        <button type="submit" class="btn btn--submit">Gå vidare till betalning →</button>
+        <p class="sub step-hint">Ansökan skickas in när du har betalat.</p>
       </form>
 
-      <!-- Betalning -->
+      <!-- Steg 2: Betalning -->
       <div id="paymentStep" hidden>
+        <button type="button" class="back-link" id="backBtn">← Tillbaka till ansökan</button>
         <h2>Betala med Swish</h2>
-        <p class="intro">Tack! Din ansökan är mottagen. Betala medlemsavgiften för att bli medlem.</p>
+        <p class="intro">Betala medlemsavgiften och tryck sedan på <b>”Jag har betalat – skicka ansökan”</b> längst ner.</p>
 
         <div class="swish-note" role="note">
-          <strong>Viktigt!</strong> Skriv <b>namn och personnummer</b> på den som ansökan gäller i Swish-meddelandet,
+          <strong>Viktigt!</strong> Swish-meddelandet måste innehålla <b>namn och personnummer</b> på den som ansökan gäller,
           annars kan vi inte koppla betalningen till rätt person.
         </div>
 
         <div class="pay">
-          <div class="pay__qr">
+          <div class="pay__qr only-desktop">
             <div id="qrcode" aria-label="Swish QR-kod"></div>
             <p class="sub">Skanna med Swish-appen</p>
           </div>
@@ -185,28 +190,35 @@
           </dl>
         </div>
 
-        <a id="swishLink" class="btn btn--submit" href="#">Öppna Swish</a>
-        <p class="sub">QR-koden och knappen fyller i meddelandet åt dig. Swishar du manuellt, skriv exakt meddelandet ovan.</p>
+        <a id="swishLink" class="btn btn--swish only-mobile" href="#">Öppna Swish och betala</a>
+        <p class="sub">Uppgifterna fylls i automatiskt. Swishar du manuellt, skriv exakt meddelandet ovan.</p>
 
         <details class="bank">
           <summary>Har du inte Swish? Betala via bankgiro</summary>
           <p>Bankgiro <b id="payBankgiro">–</b>, belopp <b id="payAmount2">–</b>, meddelande <b id="payRef2">–</b>.</p>
         </details>
 
-        <div class="pay__actions">
-          <button type="button" class="btn btn--outline" id="backBtn">Ändra uppgifter</button>
-          <button type="button" class="btn" id="paidBtn">Jag har betalat</button>
-        </div>
+        <label class="check check--paid">
+          <input type="checkbox" id="paidCheck">
+          <span>Jag har betalat <b id="payAmount3">250 kr</b> med meddelandet ovan.</span>
+        </label>
+
+        <p class="form__error" id="payError" role="alert" hidden></p>
+
+        <button type="button" class="btn btn--submit btn--wide" id="paidBtn" disabled>Jag har betalat – skicka ansökan</button>
       </div>
 
-      <!-- Klart -->
+      <!-- Steg 3: Klart -->
       <div id="doneStep" hidden>
         <div class="done__icon" aria-hidden="true">
           <svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
         </div>
-        <h2>Välkommen till VCFF!</h2>
-        <p class="intro">Tack <span id="doneName"></span>! När vi har sett din betalning är du medlem och har tillgång till Stavsnäs Bikepark.</p>
+        <h2>Ansökan inskickad!</h2>
+        <p class="intro">Tack <span id="doneName"></span>! Din ansökan och betalning är mottagen och <b>under granskning</b>.
+          En bekräftelse har skickats till <b id="doneEmail"></b>.</p>
+        <p class="intro">När kassören har stämt av betalningen får du ett mejl om att du är medlem och har tillgång till Stavsnäs Bikepark.</p>
         <p class="sub">Din referens: <b id="doneRef"></b></p>
+        <button type="button" class="btn btn--outline" id="newBtn">Gör en ny ansökan</button>
       </div>
     </section>
 

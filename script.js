@@ -59,6 +59,18 @@ function updateGuardian() {
 }
 form.fodd.addEventListener("input", updateGuardian);
 
+// "Läs här": scrolla till reglerna och markera båda korten
+$("#readHere").addEventListener("click", (e) => {
+  e.preventDefault();
+  $("#regler").scrollIntoView({ behavior: "smooth", block: "start" });
+  ["#regler", "#forsakring"].forEach((id) => {
+    const el = $(id);
+    el.classList.remove("is-highlight");
+    void el.offsetWidth;
+    el.classList.add("is-highlight");
+  });
+});
+
 // Steg
 function show(step) {
   form.hidden = step !== 1;
@@ -89,8 +101,10 @@ form.addEventListener("submit", async (e) => {
     return;
   }
 
-  const efternamn = form.namn.value.trim().split(/\s+/).pop();
-  ref = `VCFF ${efternamn} ${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
+  // Swish-meddelande: namn + personnummer (Swish tillåter max 50 tecken)
+  const namn = form.namn.value.trim().replace(/\s+/g, " ").replace(/[^\p{L}\p{N} \-]/gu, "");
+  const fodd = form.fodd.value.trim();
+  ref = `${namn.slice(0, 50 - fodd.length - 1)} ${fodd}`;
   data = Object.fromEntries(new FormData(form));
   data.godkand = "Ja";
   data.belopp = kr(CONFIG.pris);

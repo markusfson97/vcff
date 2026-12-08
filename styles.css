@@ -218,3 +218,63 @@ input[type="date"]::-webkit-calendar-picker-indicator { opacity: .4; }
 .feature svg { width: 40px; height: 28px; fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .feature b { display: block; font-size: .9rem; font-weight: 600; }
 .feature span { font-size: .8rem; color: var(--muted); }
+
+/* ============ Om parken (parken.html) ============ */
+.park { padding-bottom: 1rem; }
+.eyebrow { font: 700 .75rem var(--font-body); letter-spacing: 2px; text-transform: uppercase; color: var(--red); margin: 0 0 .7rem; }
+.eyebrow--light { color: #ff8a80; }
+.park p { font-size: 1rem; line-height: 1.65; }
+.park figure { margin: 0; }
+.park figure img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 12px; background: var(--field); }
+.park figcaption { font-size: .8rem; color: var(--muted); margin-top: .6rem; }
+.park figcaption span { white-space: nowrap; opacity: .8; }
+
+.park__intro { padding: 3rem 0 2rem; max-width: 860px; margin-inline: max(16px, (100% - 1180px) / 2); }
+.park__intro h1 { font-size: clamp(2.4rem, 6vw, 4.6rem); }
+.park__lead { font-size: 1.15rem !important; margin: 1.4rem 0 0; max-width: 680px; }
+
+.park__wide img { aspect-ratio: 16 / 8; object-position: center 62%; }
+
+.park__grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 4rem; padding: 4.5rem 0 3rem; align-items: start; }
+.park__grid p { margin: 0 0 1rem; }
+
+.timeline { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--line); }
+.timeline li { position: relative; padding: 0 0 1.4rem 1.6rem; display: grid; grid-template-columns: 74px 1fr; gap: .8rem; }
+.timeline li:last-child { padding-bottom: 0; }
+.timeline li::before { content: ""; position: absolute; left: -7px; top: .35em; width: 12px; height: 12px; border-radius: 50%; background: var(--bg); border: 2px solid var(--ink); }
+.timeline b { font-family: var(--font-display); font-stretch: 112%; font-size: 1.05rem; color: var(--ink); }
+.timeline span { font-size: .92rem; }
+.timeline .is-now::before { background: var(--red); border-color: var(--red); }
+.timeline .is-now b { color: var(--red); }
+
+.park__split, .park__vision { display: grid; grid-template-columns: 1fr 1.1fr; gap: 4rem; padding: 3rem 0; align-items: center; }
+.park__split figure img { aspect-ratio: 4 / 4.4; }
+.park__split p { margin: 0 0 1rem; }
+.park__split .ticks { font-size: .95rem; margin: 1.2rem 0 1.4rem; }
+.park__note { color: var(--muted); font-size: .92rem !important; }
+
+.park__band { background: var(--ink); color: #eee; margin: 3rem 0; padding: 4rem 0; }
+.park__band h2 { color: #fff; margin: 0; }
+.park__band-inner { display: grid; grid-template-columns: 1fr 1.4fr; gap: 4rem; align-items: center; }
+.park__band p { margin: 0; color: #d6d6d6; }
+.park__band b { color: #fff; }
+
+.park__vision figure img { aspect-ratio: 4 / 3.4; }
+.park__vision p { margin: 0 0 1.2rem; }
+.vision { display: grid; gap: .9rem; margin: 1.4rem 0 2rem; }
+.vision div { border-left: 3px solid var(--red); padding: .1rem 0 .1rem 1rem; }
+.vision b { display: block; font-size: 1rem; }
+.vision span { font-size: .9rem; color: var(--muted); }
+
+.park__foot { border-top: 1px solid var(--line); padding: 1.6rem 0 2rem; font-size: .85rem; color: var(--muted); margin-top: 2rem; }
+.park__foot a { font-weight: 600; color: var(--ink); }
+
+@media (max-width: 860px) {
+  .park__grid, .park__split, .park__vision, .park__band-inner { grid-template-columns: 1fr; gap: 2rem; }
+  .park__grid { padding-top: 3rem; }
+  .park__wide img { aspect-ratio: 4 / 3; }
+  .park__vision figure { order: -1; }
+}
+@media (max-width: 460px) {
+  .timeline li { grid-template-columns: 1fr; gap: .1rem; }
+}

@@ -165,14 +165,16 @@ function showPayment() {
   $("#payAmount").textContent = $("#payAmount3").textContent = kr(CONFIG.pris);
   $("#payRef").textContent = ref;
 
-  // Swish QR (format: C<nummer>;<belopp>;<meddelande>;<låsta fält>)
+  // Swish egna betallänk (samma format som Swish QR-generator använder).
+  // På mobilen öppnar den Swish-appen med nummer, belopp och meddelande ifyllt.
+  const swishUrl = (src) =>
+    `https://app.swish.nu/1/p/sw/?sw=${nr}&amt=${CONFIG.pris}&cur=SEK&msg=${encodeURIComponent(ref)}&src=${src}`;
+
   const qr = $("#qrcode");
   qr.innerHTML = "";
-  if (window.QRCode) new QRCode(qr, { text: `C${nr};${CONFIG.pris};${ref};7`, width: 160, height: 160, correctLevel: QRCode.CorrectLevel.M });
+  if (window.QRCode) new QRCode(qr, { text: swishUrl("qr"), width: 160, height: 160, correctLevel: QRCode.CorrectLevel.M });
 
-  // Öppnar Swish-appen med förifyllda uppgifter (mobil)
-  const payload = { version: 1, payee: { value: nr }, amount: { value: CONFIG.pris }, message: { value: ref, editable: false } };
-  $("#swishLink").href = `swish://payment?data=${encodeURIComponent(JSON.stringify(payload))}`;
+  $("#swishLink").href = swishUrl("url");
 }
 
 $("#backBtn").addEventListener("click", () => show(1));

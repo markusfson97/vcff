@@ -183,8 +183,6 @@ input[type="date"]::-webkit-calendar-picker-indicator { opacity: .4; }
 .pay__details dt { font-size: .75rem; color: var(--muted); }
 .pay__details dd { margin: 0; font-weight: 700; font-size: 1.05rem; word-break: break-word; }
 #paymentStep .btn--submit { width: 100%; margin: 1rem 0 .6rem; }
-.bank { font-size: .85rem; margin: 1rem 0; }
-.bank summary { cursor: pointer; font-weight: 600; }
 .pay__actions { display: flex; gap: .8rem; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 1.2rem; margin-top: 1.2rem; }
 @media (max-width: 460px) { .pay { grid-template-columns: 1fr; } }
 

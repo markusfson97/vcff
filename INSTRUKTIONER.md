@@ -64,7 +64,7 @@ emailjs: {
 },
 ```
 
-Fyll även i riktigt Swish-nummer, bankgiro och e-post när ni har dem. Spara och ladda upp
+Fyll även i riktigt Swish-nummer och e-post när ni har dem. Spara och ladda upp
 till GitHub (eller be Claude göra det).
 
 ## Steg 6 – Testa

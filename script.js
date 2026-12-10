@@ -3,8 +3,7 @@
    ========================================================== */
 const CONFIG = {
   pris: 250,                          // Medlemsavgift kr/kalenderår
-  swishNummer: "123 456 78 90",       // Föreningens Swish-nummer
-  bankgiro: "123-4567",               // Föreningens bankgiro (alternativ betalning)
+  swishNummer: "123 723 69 87",       // Föreningens Swish-nummer
   epost: "info@vcff.se",
   webb: "www.vcff.se",
 
@@ -163,9 +162,8 @@ form.addEventListener("submit", (e) => {
 function showPayment() {
   const nr = CONFIG.swishNummer.replace(/\D/g, "");
   $("#paySwish").textContent = CONFIG.swishNummer;
-  $("#payAmount").textContent = $("#payAmount2").textContent = $("#payAmount3").textContent = kr(CONFIG.pris);
-  $("#payRef").textContent = $("#payRef2").textContent = ref;
-  $("#payBankgiro").textContent = CONFIG.bankgiro;
+  $("#payAmount").textContent = $("#payAmount3").textContent = kr(CONFIG.pris);
+  $("#payRef").textContent = ref;
 
   // Swish QR (format: C<nummer>;<belopp>;<meddelande>;<låsta fält>)
   const qr = $("#qrcode");
